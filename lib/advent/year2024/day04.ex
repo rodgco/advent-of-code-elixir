@@ -36,7 +36,7 @@ defmodule Advent.Year2024.Day04 do
 
   defp get_plane(input) do
     input
-    |> Input.to_tupples(fn line ->
+    |> Input.to_tuples(fn line ->
       String.codepoints(line)
       |> Enum.map(&String.to_atom(&1))
       |> List.to_tuple()

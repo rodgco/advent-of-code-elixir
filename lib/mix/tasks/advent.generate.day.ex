@@ -45,12 +45,12 @@ defmodule Mix.Tasks.Advent.Generate.Day do
       year: year
     )
     |> Igniter.Code.Module.create_module(day_module_name, """
-      def part1(args) do
-        args
+      def part1(input) do
+        input
       end
 
-      def part2(args) do
-        args
+      def part2(input) do
+        input
       end
     """)
     |> add_mix_task(1)
@@ -65,7 +65,9 @@ defmodule Mix.Tasks.Advent.Generate.Day do
 
         @tag :"y#{year}.d#{full_day_number}.p1"
         test "part1" do
-          input = nil
+          input = \"\"\"
+          \"\"\"
+
           result = part1(input)
 
           assert result
@@ -73,7 +75,9 @@ defmodule Mix.Tasks.Advent.Generate.Day do
 
         @tag :"y#{year}.d#{full_day_number}.p2"
         test "part2" do
-          input = nil
+          input = \"\"\"
+          \"\"\"
+          
           result = part2(input)
 
           assert result

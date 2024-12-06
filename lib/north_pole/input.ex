@@ -19,7 +19,7 @@ defmodule Input do
     |> Enum.map(&convert_item(&1, types))
   end
 
-  def to_tupple_of_tupples(input) do
+  def to_tuple_of_tuples(input) do
     input
     |> String.split("\n", trim: true)
     |> Enum.map(fn line ->
@@ -30,7 +30,7 @@ defmodule Input do
     |> List.to_tuple()
   end
 
-  def to_tupples(input, fun) do
+  def to_tuples(input, fun) do
     input
     |> String.split("\n", trim: true)
     |> Enum.map(&fun.(&1))
