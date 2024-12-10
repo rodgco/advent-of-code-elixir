@@ -1,0 +1,46 @@
+defmodule Advent.Year2024.Day06Test do
+  use ExUnit.Case
+  import Elixir.Advent.Year2024.Day06
+  @moduletag :"y2024.d06"
+  @moduletag :y2024
+
+  @tag :"y2024.d06.p1"
+  test "part1" do
+    input = """
+    ....#.....
+    .........#
+    ..........
+    ..#.......
+    .......#..
+    ..........
+    .#..^.....
+    ........#.
+    #.........
+    ......#...
+    """
+
+    result = part1(input)
+
+    assert result === 41
+  end
+
+  @tag :"y2024.d06.p2"
+  test "part2" do
+    input = """
+    ....#.....
+    .........#
+    ..........
+    ..#.......
+    .......#..
+    ..........
+    .#..^.....
+    ........#.
+    #.........
+    ......#...
+    """
+
+    result = part2(input)
+
+    assert result === 6
+  end
+end

@@ -12,13 +12,25 @@ defmodule Plane do
     new(width, height, initial)
   end
 
-  def scan(plane, char, default, fun) do
-    for y <- 1..(plane.height - 2), x <- 1..(plane.width - 2) do
+  def scan(plane, char, default, fun, opts \\ [skip_border: true]) do
+    border = if opts[:skip_border], do: 1, else: 0
+
+    for y <- border..(plane.height - 1 - border), x <- border..(plane.width - 1 - border) do
       if at(plane, x, y) === char do
         fun.(plane, x, y)
       else
         default
       end
+    end
+  end
+
+  def find(plane, char, opts \\ [skip_border: true]) do
+    border = if opts[:skip_border], do: 1, else: 0
+
+    for y <- border..(plane.height - 1 - border),
+        x <- border..(plane.width - 1 - border),
+        reduce: {} do
+      acc -> if at(plane, x, y) === char, do: {x, y}, else: acc
     end
   end
 
