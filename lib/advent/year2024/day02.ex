@@ -58,10 +58,6 @@ defmodule Advent.Year2024.Day02 do
     status
   end
 
-  defp is_safe?(report, problem_dampener: false) do
-    is_safe?(report)
-  end
-
   defp is_safe?(report, problem_dampener: true) do
     is_safe?(report)
     |> case do

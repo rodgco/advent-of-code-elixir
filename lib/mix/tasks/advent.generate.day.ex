@@ -26,16 +26,17 @@ defmodule Mix.Tasks.Advent.Generate.Day do
     }
   end
 
-  def igniter(igniter, argv) do
-    {arguments, _argv} = positional_args!(argv)
-
-    day = advent_day(Map.get(arguments, :day))
-    year = advent_year(Map.get(arguments, :year))
+  @impl Igniter.Mix.Task
+  def igniter(igniter) do
+    day = advent_day(igniter.args.positional[:day])
+    year = advent_year(igniter.args.positional[:year])
 
     full_day_number = String.pad_leading(to_string(day), 2, "0")
 
-    day_module_name = Igniter.Code.Module.parse("Advent.Year#{year}.Day#{full_day_number}")
-    test_module_name = Igniter.Code.Module.parse("Advent.Year#{year}.Day#{full_day_number}Test")
+    day_module_name = Igniter.Project.Module.parse("Advent.Year#{year}.Day#{full_day_number}")
+
+    test_module_name =
+      Igniter.Project.Module.parse("Advent.Year#{year}.Day#{full_day_number}Test")
 
     igniter
     |> Igniter.assign(
@@ -44,7 +45,7 @@ defmodule Mix.Tasks.Advent.Generate.Day do
       day: day,
       year: year
     )
-    |> Igniter.Code.Module.create_module(day_module_name, """
+    |> Igniter.Project.Module.create_module(day_module_name, """
       def part1(input) do
         input
       end
@@ -55,7 +56,7 @@ defmodule Mix.Tasks.Advent.Generate.Day do
     """)
     |> add_mix_task(1)
     |> add_mix_task(2)
-    |> Igniter.Code.Module.create_module(
+    |> Igniter.Project.Module.create_module(
       test_module_name,
       """
         use ExUnit.Case
@@ -83,7 +84,7 @@ defmodule Mix.Tasks.Advent.Generate.Day do
           assert result
         end
       """,
-      path: Igniter.Code.Module.proper_test_location(test_module_name)
+      location: :test
     )
   end
 
@@ -91,7 +92,7 @@ defmodule Mix.Tasks.Advent.Generate.Day do
     template_path = Path.expand("templates/day_mix_task.eex")
 
     part_module_name =
-      Igniter.Code.Module.parse(
+      Igniter.Project.Module.parse(
         "Mix.Tasks.Y#{igniter.assigns[:year]}.D#{igniter.assigns[:full_day_number]}.P#{part}"
       )
 
@@ -105,7 +106,7 @@ defmodule Mix.Tasks.Advent.Generate.Day do
     Igniter.copy_template(
       igniter,
       template_path,
-      Igniter.Code.Module.proper_location(part_module_name),
+      Igniter.Project.Module.proper_location(igniter, part_module_name),
       assigns
     )
   end

@@ -65,13 +65,13 @@ defmodule Plane do
 
     for d <- 0..(diagonals - 1), reduce: {} do
       acc ->
-        Tuple.append(
+        append(
           acc,
           for x <- 0..(plane.width - 1),
               y <- 0..(plane.height - 1),
               x + y === d,
               reduce: {} do
-            acc -> Tuple.append(acc, Plane.at(plane, x, y))
+            acc -> append(acc, Plane.at(plane, x, y))
           end
         )
     end
@@ -80,10 +80,10 @@ defmodule Plane do
   def do_rotate(plane, 2) do
     for x <- 0..(plane.height - 1), reduce: {} do
       acc ->
-        Tuple.append(
+        append(
           acc,
           for y <- (plane.width - 1)..0//-1, reduce: {} do
-            acc -> Tuple.append(acc, Plane.at(plane, x, y))
+            acc -> append(acc, Plane.at(plane, x, y))
           end
         )
     end
@@ -99,10 +99,10 @@ defmodule Plane do
   def do_rotate(plane, 4) do
     for y <- (plane.height - 1)..0//-1, reduce: {} do
       acc ->
-        Tuple.append(
+        append(
           acc,
           for x <- (plane.width - 1)..0//-1, reduce: {} do
-            acc -> Tuple.append(acc, Plane.at(plane, x, y))
+            acc -> append(acc, Plane.at(plane, x, y))
           end
         )
     end
@@ -113,13 +113,13 @@ defmodule Plane do
 
     for d <- (diagonals - 1)..0//-1, reduce: {} do
       acc ->
-        Tuple.append(
+        append(
           acc,
           for x <- (plane.width - 1)..0//-1,
               y <- 0..(plane.height - 1),
               x + y === d,
               reduce: {} do
-            acc -> Tuple.append(acc, Plane.at(plane, x, y))
+            acc -> append(acc, Plane.at(plane, x, y))
           end
         )
     end
@@ -128,10 +128,10 @@ defmodule Plane do
   def do_rotate(plane, 6) do
     for x <- (plane.height - 1)..0//-1, reduce: {} do
       acc ->
-        Tuple.append(
+        append(
           acc,
           for y <- 0..(plane.width - 1), reduce: {} do
-            acc -> Tuple.append(acc, Plane.at(plane, x, y))
+            acc -> append(acc, Plane.at(plane, x, y))
           end
         )
     end
@@ -143,4 +143,6 @@ defmodule Plane do
       1
     )
   end
+
+  defp append(tuple, value), do: Tuple.insert_at(tuple, tuple_size(tuple), value)
 end
