@@ -16,8 +16,38 @@ defmodule Advent.Year2024.Day08 do
     MapSet.size(antinodes)
   end
 
+  @doc """
+  Counts every in-bounds position in line with at least two antennas of the
+  same frequency, at any distance.
+  """
   def part2(input) do
-    input
+    {width, height, antennas} = parse_input(input)
+
+    antinodes =
+      for {_frequency, positions} <- antennas,
+          [first, second] <- pairs(positions),
+          antinode <- line(first, second, {width, height}),
+          into: MapSet.new(),
+          do: antinode
+
+    MapSet.size(antinodes)
+  end
+
+  # Every position along the line through both antennas, in both directions.
+  defp line({x1, y1} = first, {x2, y2} = second, bounds) do
+    {dx, dy} = {x2 - x1, y2 - y1}
+
+    ahead =
+      Stream.iterate(second, fn {x, y} -> {x + dx, y + dy} end)
+      |> Stream.take_while(&inside?(bounds, &1))
+      |> Enum.to_list()
+
+    behind =
+      Stream.iterate(first, fn {x, y} -> {x - dx, y - dy} end)
+      |> Stream.take_while(&inside?(bounds, &1))
+      |> Enum.to_list()
+
+    ahead ++ behind
   end
 
   # One antinode sits twice as far from `first` as `second` does.
