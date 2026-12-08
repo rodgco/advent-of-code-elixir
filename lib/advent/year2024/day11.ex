@@ -3,14 +3,22 @@ defmodule Advent.Year2024.Day11 do
   Counts the stones after 25 blinks.
   """
   def part1(input) do
-    input
-    |> parse_input()
-    |> blink(25)
-    |> total()
+    blink_times(input, 25)
   end
 
+  @doc """
+  Counts the stones after 75 blinks.
+  """
   def part2(input) do
+    blink_times(input, 75)
+  end
+
+  @doc false
+  def blink_times(input, times) do
     input
+    |> parse_input()
+    |> blink(times)
+    |> total()
   end
 
   defp parse_input(input) do

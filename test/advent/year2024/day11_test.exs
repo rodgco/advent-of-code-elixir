@@ -6,20 +6,16 @@ defmodule Advent.Year2024.Day11Test do
 
   @tag :"y2024.d11.p1"
   test "part1" do
-    input = "125 17"
-
-    result = part1(input)
-
-    assert 55312 === result
+    assert 55_312 === part1("125 17")
   end
 
   @tag :"y2024.d11.p2"
-  test "part2" do
-    input = """
-    """
+  test "blinking six times on the example" do
+    assert 22 === blink_times("125 17", 6)
+  end
 
-    result = part2(input)
-
-    assert result
+  @tag :"y2024.d11.p2"
+  test "many blinks agree with the example's 25 blink count" do
+    assert 55_312 === blink_times("125 17", 25)
   end
 end
