@@ -21,10 +21,30 @@ defmodule Advent.Year2024.Day12Test do
   @tag :"y2024.d12.p2"
   test "part2" do
     input = """
+    AAAA
+    BBCD
+    BBCC
+    EEEC
     """
 
     result = part2(input)
 
-    assert result
+    assert 80 === result
+  end
+
+  @tag :"y2024.d12.p2"
+  test "part2 counts sides of holes" do
+    input = """
+    AAAAAA
+    AAABBA
+    AAABBA
+    ABBAAA
+    ABBAAA
+    AAAAAA
+    """
+
+    result = part2(input)
+
+    assert 368 === result
   end
 end

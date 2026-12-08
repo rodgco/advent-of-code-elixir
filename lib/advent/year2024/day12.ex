@@ -10,8 +10,59 @@ defmodule Advent.Year2024.Day12 do
     |> Enum.sum()
   end
 
+  @doc """
+  Sums area times the number of straight fence sides over all regions.
+  """
   def part2(input) do
-    input
+    grid = parse_input(input)
+
+    regions(grid)
+    |> Enum.map(fn region -> length(region) * sides(grid, region) end)
+    |> Enum.sum()
+  end
+
+  # Fence pieces are grouped by the line they sit on, and each unbroken run of
+  # pieces along that line counts as a single side.
+  defp sides(_grid, region) do
+    cells = MapSet.new(region)
+
+    fences =
+      for {x, y} <- region,
+          {direction, neighbour} <- [
+            {:north, {x, y - 1}},
+            {:south, {x, y + 1}},
+            {:west, {x - 1, y}},
+            {:east, {x + 1, y}}
+          ],
+          not MapSet.member?(cells, neighbour),
+          do: {direction, x, y}
+
+    fences
+    |> Enum.group_by(
+      fn {direction, x, y} -> {direction, line(direction, x, y)} end,
+      fn {direction, x, y} -> along(direction, x, y) end
+    )
+    |> Enum.map(fn {_line, positions} -> runs(positions) end)
+    |> Enum.sum()
+  end
+
+  defp line(:north, _x, y), do: y
+  defp line(:south, _x, y), do: y
+  defp line(:east, x, _y), do: x
+  defp line(:west, x, _y), do: x
+
+  defp along(:north, x, _y), do: x
+  defp along(:south, x, _y), do: x
+  defp along(:east, _x, y), do: y
+  defp along(:west, _x, y), do: y
+
+  defp runs(positions) do
+    positions
+    |> Enum.uniq()
+    |> Enum.sort()
+    |> Enum.chunk_every(2, 1, :discard)
+    |> Enum.count(fn [first, second] -> second != first + 1 end)
+    |> Kernel.+(1)
   end
 
   defp perimeter(grid, region) do
