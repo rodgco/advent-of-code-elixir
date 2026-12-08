@@ -10,8 +10,15 @@ defmodule Advent.Year2026.Day03 do
     count_grid_squares(rows)
   end
 
+  @doc """
+  Counts squares at any rotation that have a tree at each of their corners.
+  """
   def part2(input) do
-    input
+    {trees, rows, width, height} = parse_input(input)
+
+    trees
+    |> count_rotated_squares(rows, width, height)
+    |> div(4)
   end
 
   # Each row of trees is a bitmask of its columns, so for a pair of rows we only
