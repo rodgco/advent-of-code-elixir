@@ -15,8 +15,28 @@ defmodule Advent.Year2026.Day02 do
     |> elem(1)
   end
 
+  @doc """
+  Returns the total distance travelled by the robot when its instructions are
+  rearranged so that every move goes to the furthest available waypoint.
+  """
   def part2(input) do
-    input
+    counts = input |> parse_input() |> Enum.frequencies()
+    total = counts |> Map.values() |> Enum.sum()
+
+    Enum.reduce(1..total, {0, 0, counts}, fn _step, {position, distance, counts} ->
+      {color, step} = best_instruction(position, counts)
+
+      {rem(position + step, 6), distance + step, Map.update!(counts, color, &(&1 - 1))}
+    end)
+    |> elem(1)
+  end
+
+  # The instruction that moves the robot the furthest, out of the ones left.
+  defp best_instruction(position, counts) do
+    0..5
+    |> Enum.map(fn color -> {color, distance_to(position, color)} end)
+    |> Enum.sort_by(fn {_color, step} -> step end, :desc)
+    |> Enum.find(fn {color, _step} -> Map.get(counts, color, 0) > 0 end)
   end
 
   # Distance to the very next waypoint of the given color, which is always at

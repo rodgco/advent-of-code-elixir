@@ -12,4 +12,13 @@ defmodule Advent.Year2026.Day02Test do
 
     assert 16 === result
   end
+
+  @tag :"y2026.d02.p2"
+  test "part2" do
+    input = "rybryb"
+
+    result = part2(input)
+
+    assert 32 === result
+  end
 end
