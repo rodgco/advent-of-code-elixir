@@ -10,8 +10,15 @@ defmodule Advent.Year2024.Day10 do
     |> Enum.sum()
   end
 
+  @doc """
+  Sums the ratings of all trailheads: the number of distinct trails from each.
+  """
   def part2(input) do
-    input
+    grid = parse_input(input)
+
+    trailheads(grid)
+    |> Enum.map(fn position -> position |> peaks(grid) |> length() end)
+    |> Enum.sum()
   end
 
   defp trailheads(grid) do
@@ -42,6 +49,7 @@ defmodule Advent.Year2024.Day10 do
       row
       |> String.codepoints()
       |> Enum.with_index()
+      |> Enum.reject(fn {height, _x} -> height == "." end)
       |> Enum.map(fn {height, x} -> {{x, y}, String.to_integer(height)} end)
     end)
     |> Map.new()
