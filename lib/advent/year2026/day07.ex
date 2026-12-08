@@ -4,14 +4,147 @@ defmodule Advent.Year2026.Day07 do
   """
   def part1(input) do
     input
-    |> parse_input()
-    |> resolve()
-    |> Map.fetch!("SHOVEL")
-    |> then(fn {x, y} -> "#{x},#{y}" end)
+    |> locate("SHOVEL")
   end
 
+  @doc """
+  Returns the coordinates of the location named `X` as an `"x,y"` string.
+
+  The whole manual is solved as a linear system: the single step propagation
+  above gets stuck on loops of `between` instructions, which elimination
+  untangles.
+  """
   def part2(input) do
+    rules = parse_input(input)
+
+    x = rules |> solve(:x) |> Map.fetch!("X")
+    y = rules |> solve(:y) |> Map.fetch!("X")
+
+    "#{round(x)},#{round(y)}"
+  end
+
+  @doc false
+  # Solves every equation of one axis and returns the coordinates found.
+  def solve(rules, axis) do
+    rules
+    |> Enum.map(&equation(&1, axis))
+    |> eliminate([])
+    |> evaluate(%{})
+  end
+
+  defp equation({:at, name, position}, axis), do: {%{name => 1}, element(position, axis)}
+
+  defp equation({:offset, name, delta, from}, axis) do
+    {%{name => 1, from => -1}, element(delta, axis)}
+  end
+
+  defp equation({:between, name, first, second}, _axis) do
+    {%{name => 2, first => -1, second => -1}, 0}
+  end
+
+  defp element({x, _y}, :x), do: x
+  defp element({_x, y}, :y), do: y
+
+  # Gaussian elimination, keeping each removed variable as a definition in
+  # terms of the ones that are still unknown.
+  defp eliminate([], definitions), do: definitions
+
+  defp eliminate(equations, definitions) do
+    equations = Enum.reject(equations, fn {coefficients, _constant} -> coefficients == %{} end)
+
+    case Enum.find_index(equations, fn {coefficients, _constant} ->
+           map_size(coefficients) == 1
+         end) do
+      nil ->
+        case equations do
+          [] ->
+            definitions
+
+          [{coefficients, constant} | rest] ->
+            [{variable, coefficient} | others] = Map.to_list(coefficients)
+
+            expression =
+              {Map.new(others, fn {other, value} -> {other, -value / coefficient} end),
+               constant / coefficient}
+
+            definitions =
+              Enum.map(definitions, &substitute_definition(&1, variable, expression))
+
+            eliminate(Enum.map(rest, &substitute(&1, variable, expression)), [
+              {variable, expression} | definitions
+            ])
+        end
+
+      index ->
+        {coefficients, constant} = Enum.at(equations, index)
+        [{variable, coefficient}] = Map.to_list(coefficients)
+        expression = {%{}, constant / coefficient}
+
+        definitions =
+          Enum.map(definitions, &substitute_definition(&1, variable, expression))
+
+        rest =
+          equations
+          |> List.delete_at(index)
+          |> Enum.map(&substitute(&1, variable, expression))
+
+        eliminate(rest, [{variable, expression} | definitions])
+    end
+  end
+
+  defp substitute({coefficients, constant}, variable, {expression, offset}) do
+    case Map.pop(coefficients, variable) do
+      {nil, _coefficients} ->
+        {coefficients, constant}
+
+      {value, coefficients} ->
+        coefficients =
+          Enum.reduce(expression, coefficients, fn {other, coefficient}, coefficients ->
+            Map.update(coefficients, other, value * coefficient, &(&1 + value * coefficient))
+          end)
+          |> Enum.reject(fn {_other, coefficient} -> coefficient == 0 end)
+          |> Map.new()
+
+        {coefficients, constant - value * offset}
+    end
+  end
+
+  # Definitions keep their constant on the same side as the variable, unlike
+  # equations, so the constant moves the other way.
+  defp substitute_definition({variable, {coefficients, constant}}, solved, {expression, offset}) do
+    case Map.pop(coefficients, solved) do
+      {nil, _coefficients} ->
+        {variable, {coefficients, constant}}
+
+      {value, coefficients} ->
+        coefficients =
+          Enum.reduce(expression, coefficients, fn {other, coefficient}, coefficients ->
+            Map.update(coefficients, other, value * coefficient, &(&1 + value * coefficient))
+          end)
+          |> Enum.reject(fn {_other, coefficient} -> coefficient == 0 end)
+          |> Map.new()
+
+        {variable, {coefficients, constant + value * offset}}
+    end
+  end
+
+  defp evaluate([], values), do: values
+
+  defp evaluate([{variable, {coefficients, constant}} | definitions], values) do
+    total =
+      Enum.reduce(coefficients, constant, fn {other, coefficient}, total ->
+        total + coefficient * Map.get(values, other, 0.0)
+      end)
+
+    evaluate(definitions, Map.put(values, variable, total))
+  end
+
+  defp locate(input, name) do
     input
+    |> parse_input()
+    |> resolve()
+    |> Map.fetch!(name)
+    |> then(fn {x, y} -> "#{x},#{y}" end)
   end
 
   # Applies whatever rules can be applied until nothing new is learned.
@@ -73,7 +206,8 @@ defmodule Advent.Year2026.Day07 do
   defp reflect({middle_x, middle_y}, {other_x, other_y}),
     do: {2 * middle_x - other_x, 2 * middle_y - other_y}
 
-  defp parse_input(input) do
+  @doc false
+  def parse_input(input) do
     input
     |> String.split("\n", trim: true)
     |> Enum.map(&parse_rule(String.trim(&1)))
