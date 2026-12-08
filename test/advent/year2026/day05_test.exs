@@ -12,4 +12,13 @@ defmodule Advent.Year2026.Day05Test do
 
     assert 4268 === result
   end
+
+  @tag :"y2026.d05.p2"
+  test "part2" do
+    input = "[9] [*9] [/2] [1->9] [oct] [bksp]"
+
+    result = part2(input)
+
+    assert 35_332_647 === result
+  end
 end

@@ -9,8 +9,36 @@ defmodule Advent.Year2026.Day05 do
     |> Enum.sum()
   end
 
+  @doc """
+  Sums every value reachable with any number of button presses, given that the
+  screen can only show four digits.
+  """
   def part2(input) do
     input
+    |> parse_buttons()
+    |> reachable_all()
+    |> Enum.sum()
+  end
+
+  defp reachable_all(buttons) do
+    explore(buttons, MapSet.new([0]), [0])
+  end
+
+  defp explore(_buttons, reachable, []), do: reachable
+
+  defp explore(buttons, reachable, [value | pending]) do
+    {reachable, pending} =
+      Enum.reduce(buttons, {reachable, pending}, fn button, {reachable, pending} ->
+        pressed = press(button, value)
+
+        if pressed <= 9999 and not MapSet.member?(reachable, pressed) do
+          {MapSet.put(reachable, pressed), [pressed | pending]}
+        else
+          {reachable, pending}
+        end
+      end)
+
+    explore(buttons, reachable, pending)
   end
 
   defp reachable(buttons, presses) do
