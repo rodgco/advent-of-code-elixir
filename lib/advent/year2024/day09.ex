@@ -9,8 +9,87 @@ defmodule Advent.Year2024.Day09 do
     |> checksum()
   end
 
+  @doc """
+  Checksums the disk after moving each whole file, from the highest ID down, to
+  the leftmost span of free space that fits it.
+  """
   def part2(input) do
-    input
+    segments = input |> String.trim() |> parse_segments()
+
+    file_ids =
+      for {:file, id, _length} <- segments, do: id
+
+    file_ids
+    |> Enum.sort(:desc)
+    |> Enum.reduce(segments, &move_file(&2, &1))
+    |> checksum_segments()
+  end
+
+  defp parse_segments(map) do
+    map
+    |> String.codepoints()
+    |> Enum.map(&String.to_integer/1)
+    |> Enum.with_index()
+    |> Enum.map(fn
+      {length, index} when rem(index, 2) == 0 -> {:file, div(index, 2), length}
+      {length, _index} -> {:free, length}
+    end)
+  end
+
+  defp move_file(segments, id) do
+    index = Enum.find_index(segments, &match?({:file, ^id, _length}, &1))
+    {:file, ^id, size} = Enum.at(segments, index)
+
+    case find_hole(segments, size, index) do
+      nil ->
+        segments
+
+      {hole_index, hole_length} ->
+        segments
+        |> Enum.with_index()
+        |> Enum.flat_map(fn {segment, position} ->
+          cond do
+            position == hole_index and hole_length == size -> [{:file, id, size}]
+            position == hole_index -> [{:file, id, size}, {:free, hole_length - size}]
+            position == index -> [{:free, size}]
+            true -> [segment]
+          end
+        end)
+        |> merge_free()
+    end
+  end
+
+  # The leftmost free span, before the file, that is large enough.
+  defp find_hole(segments, size, limit) do
+    segments
+    |> Enum.take(limit)
+    |> Enum.with_index()
+    |> Enum.find_value(fn
+      {{:free, length}, index} when length >= size -> {index, length}
+      _segment -> nil
+    end)
+  end
+
+  defp merge_free(segments) do
+    segments
+    |> Enum.reduce([], fn
+      {:free, length}, [{:free, other} | rest] -> [{:free, length + other} | rest]
+      segment, acc -> [segment | acc]
+    end)
+    |> Enum.reverse()
+  end
+
+  defp checksum_segments(segments) do
+    {_position, total} =
+      Enum.reduce(segments, {0, 0}, fn
+        {:free, length}, {position, total} ->
+          {position + length, total}
+
+        {:file, id, length}, {position, total} ->
+          {position + length, total + id * (position * length + div((length - 1) * length, 2))}
+      end)
+
+    total
   end
 
   defp parse_input(input) do
