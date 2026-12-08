@@ -9,8 +9,14 @@ defmodule Advent.Year2024.Day13 do
     |> Enum.sum()
   end
 
+  @doc """
+  Same, with every prize 10000000000000 further away on both axes.
+  """
   def part2(input) do
     input
+    |> parse_input(10_000_000_000_000)
+    |> Enum.map(fn %{a: a, b: b} -> 3 * a + b end)
+    |> Enum.sum()
   end
 
   @doc false
