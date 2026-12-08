@@ -40,9 +40,39 @@ defmodule Advent.Year2024.Day07 do
     end)
   end
 
+  @doc """
+  Same calibration, but with concatenation as a third operator.
+  """
   def part2(input) do
     input
+    |> parse_input()
+    |> Enum.reduce(0, fn [expected | numbers], acc ->
+      if calibratable?(numbers, expected), do: acc + expected, else: acc
+    end)
   end
+
+  # Operators only ever grow the running total, so anything above the expected
+  # value can be pruned.
+  defp calibratable?([first | rest], expected), do: reachable?(rest, first, expected)
+  defp calibratable?([], expected), do: expected == 0
+
+  defp reachable?([], total, expected), do: total == expected
+
+  defp reachable?([number | rest], total, expected) when total <= expected do
+    reachable?(rest, total + number, expected) or
+      reachable?(rest, total * number, expected) or
+      reachable?(rest, concatenate(total, number), expected)
+  end
+
+  defp reachable?(_numbers, _total, _expected), do: false
+
+  defp concatenate(left, right), do: left * magnitude(right) + right
+
+  defp magnitude(0), do: 10
+  defp magnitude(number), do: magnitude(number, 1)
+
+  defp magnitude(0, scale), do: scale
+  defp magnitude(number, scale), do: magnitude(div(number, 10), scale * 10)
 
   defp parse_input(input) do
     input
