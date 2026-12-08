@@ -24,3 +24,7 @@ advent-*.tar
 
 # Temporary files, for example, from tests.
 /tmp/
+
+# Local secrets (Advent of Code session cookie)
+.env
+mise.toml
