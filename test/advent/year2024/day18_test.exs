@@ -40,12 +40,32 @@ defmodule Advent.Year2024.Day18Test do
   end
 
   @tag :"y2024.d18.p2"
-  test "part2" do
-    input = """
-    """
+  test "the example's blocking byte is the 21st" do
+    bytes = [
+      {5, 4},
+      {4, 2},
+      {4, 5},
+      {3, 0},
+      {2, 1},
+      {6, 3},
+      {2, 4},
+      {1, 5},
+      {0, 6},
+      {3, 3},
+      {2, 6},
+      {5, 1},
+      {1, 2},
+      {5, 5},
+      {2, 5},
+      {6, 5},
+      {1, 4},
+      {0, 4},
+      {6, 4},
+      {1, 1},
+      {6, 1}
+    ]
 
-    result = part2(input)
-
-    assert result
+    assert nil === shortest_path(bytes, 21, 6)
+    refute nil === shortest_path(bytes, 20, 6)
   end
 end

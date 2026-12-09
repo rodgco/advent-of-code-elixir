@@ -4,8 +4,21 @@ defmodule Advent.Year2024.Day18 do
   """
   def part1(input), do: shortest_path(parse_input(input), 1024, 70)
 
+  @doc """
+  Coordinates of the first byte that blocks the exit, as `"x,y"`.
+  """
   def part2(input) do
-    input
+    bytes = parse_input(input)
+
+    bytes
+    |> Enum.with_index(1)
+    |> Enum.drop(1024)
+    |> Enum.find_value(fn {byte, count} ->
+      if shortest_path(bytes, count, 70) == nil do
+        {x, y} = byte
+        "#{x},#{y}"
+      end
+    end)
   end
 
   @doc false
