@@ -9,8 +9,14 @@ defmodule Advent.Year2023.Day13 do
     |> Enum.sum()
   end
 
+  @doc """
+  Sum of the mirror lines once each pattern has exactly one smudge.
+  """
   def part2(input) do
     input
+    |> parse_input()
+    |> Enum.map(&score(&1, 1))
+    |> Enum.sum()
   end
 
   # A horizontal mirror is worth 100 per row above it, a vertical one 1 per

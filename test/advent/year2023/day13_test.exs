@@ -28,4 +28,29 @@ defmodule Advent.Year2023.Day13Test do
 
     assert 405 === result
   end
+
+  @tag :"y2023.d13.p2"
+  test "part2" do
+    input = """
+    #.##..##.
+    ..#.##.#.
+    ##......#
+    ##......#
+    ..#.##.#.
+    ..##..##.
+    #.#.##.#.
+
+    #...##..#
+    #....#..#
+    ..##..###
+    #####.##.
+    #####.##.
+    ..##..###
+    #....#..#
+    """
+
+    result = part2(input)
+
+    assert 400 === result
+  end
 end
