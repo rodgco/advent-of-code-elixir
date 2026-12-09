@@ -106,7 +106,8 @@ defmodule Advent.Year2023.Day23 do
     %{cells: cells, start: {1, 0}, finish: {length(rows |> hd()) - 2, length(rows) - 1}}
   end
 
-  def part2(input) do
-    input
-  end
+  @doc """
+  Longest hike when the slopes are ignored.
+  """
+  def part2(input), do: input |> build_graph(false) |> walk()
 end
