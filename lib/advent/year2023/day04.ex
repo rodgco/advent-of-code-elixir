@@ -12,8 +12,30 @@ defmodule Advent.Year2023.Day04 do
     end)
   end
 
+  @doc """
+  Total number of scratchcards once copies are counted.
+  """
   def part2(input) do
-    input
+    cards = parse_input(input)
+    total = length(cards)
+    counts = Map.new(1..total//1, fn id -> {id, 1} end)
+
+    cards
+    |> Enum.reduce(counts, fn {id, winning, mine}, counts ->
+      copies = Map.fetch!(counts, id)
+
+      case matches(winning, mine) do
+        0 ->
+          counts
+
+        matched ->
+          Enum.reduce((id + 1)..(id + matched)//1, counts, fn other, counts ->
+            Map.update(counts, other, copies, &(&1 + copies))
+          end)
+      end
+    end)
+    |> Map.values()
+    |> Enum.sum()
   end
 
   defp matches(winning, mine) do
