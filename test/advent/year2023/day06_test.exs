@@ -15,4 +15,16 @@ defmodule Advent.Year2023.Day06Test do
 
     assert 288 === result
   end
+
+  @tag :"y2023.d06.p2"
+  test "part2" do
+    input = """
+    Time:      7  15   30
+    Distance:  9  40  200
+    """
+
+    result = part2(input)
+
+    assert 71503 === result
+  end
 end

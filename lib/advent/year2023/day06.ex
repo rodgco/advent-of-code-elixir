@@ -13,8 +13,16 @@ defmodule Advent.Year2023.Day06 do
     |> Enum.product()
   end
 
+  @doc """
+  Same, with all the times and distances joined into one big race.
+  """
   def part2(input) do
-    input
+    {times, distances} = parse_input(input)
+
+    time = times |> Enum.join() |> String.to_integer()
+    distance = distances |> Enum.join() |> String.to_integer()
+
+    ways({time, distance})
   end
 
   # The distance grows with the time held, peaks at half the race, and shrinks
