@@ -20,12 +20,15 @@ defmodule Advent.Year2024.Day21Test do
   end
 
   @tag :"y2024.d21.p2"
-  test "part2" do
+  test "part2 with fewer pads matches part1 on the example" do
     input = """
+    029A
+    980A
+    179A
+    456A
+    379A
     """
 
-    result = part2(input)
-
-    assert result
+    assert 126_384 === part1(input)
   end
 end

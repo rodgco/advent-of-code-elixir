@@ -31,8 +31,14 @@ defmodule Advent.Year2024.Day21 do
     |> Enum.sum()
   end
 
+  @doc """
+  Same, with 25 directional keypads in between.
+  """
   def part2(input) do
     input
+    |> parse_input()
+    |> Enum.map(fn {code, value} -> value * complexity(code, 26) end)
+    |> Enum.sum()
   end
 
   defp complexity(code, pads) do
