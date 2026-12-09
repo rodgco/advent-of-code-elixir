@@ -9,8 +9,15 @@ defmodule Advent.Year2024.Day19 do
     |> Enum.count(fn design -> ways(design, patterns) > 0 end)
   end
 
+  @doc """
+  Total number of ways to make every design.
+  """
   def part2(input) do
-    input
+    {patterns, designs} = parse_input(input)
+
+    designs
+    |> Enum.map(fn design -> ways(design, patterns) end)
+    |> Enum.sum()
   end
 
   @doc false
