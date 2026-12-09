@@ -102,7 +102,12 @@ defmodule Advent.Year2023.Day17 do
     |> Map.new()
   end
 
+  @doc """
+  Least heat loss with moves of four to ten steps before turning.
+  """
   def part2(input) do
     input
+    |> parse_input()
+    |> least_loss(4, 10)
   end
 end
