@@ -1,0 +1,54 @@
+defmodule Advent.Year2023.Day14 do
+  @doc """
+  Load on the north support beam after tilting the platform north.
+  """
+  def part1(input) do
+    input
+    |> parse_input()
+    |> tilt(:north)
+    |> load()
+  end
+
+  def part2(input) do
+    input
+  end
+
+  @doc false
+  def load(grid) do
+    height = length(grid)
+
+    grid
+    |> Enum.with_index()
+    |> Enum.flat_map(fn {row, y} -> for {"O", _x} <- Enum.with_index(row), do: height - y end)
+    |> Enum.sum()
+  end
+
+  defp tilt(grid, :north), do: grid |> transpose() |> tilt(:west) |> transpose()
+
+  defp tilt(grid, :south),
+    do: grid |> Enum.reverse() |> tilt(:north) |> Enum.reverse()
+
+  defp tilt(grid, :west), do: Enum.map(grid, &push_left/1)
+
+  defp tilt(grid, :east),
+    do: grid |> Enum.map(&Enum.reverse/1) |> tilt(:west) |> Enum.map(&Enum.reverse/1)
+
+  # Rocks roll as far left as the line allows.
+  defp push_left(line) do
+    line
+    |> Enum.chunk_by(&(&1 == "#"))
+    |> Enum.flat_map(fn
+      ["#" | _] = segment -> segment
+      segment -> Enum.sort(segment, :desc)
+    end)
+  end
+
+  defp transpose(grid) do
+    grid |> Enum.zip() |> Enum.map(&Tuple.to_list/1)
+  end
+
+  @doc false
+  def parse_input(input) do
+    input |> String.split("\n", trim: true) |> Enum.map(&String.codepoints/1)
+  end
+end
