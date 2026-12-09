@@ -21,8 +21,16 @@ defmodule Advent.Year2023.Day01 do
     |> Enum.sum()
   end
 
+  @doc """
+  Same, but spelled out numbers count as digits too.
+  """
   def part2(input) do
+    pattern = ~r/(\d|one|two|three|four|five|six|seven|eight|nine)/
+
     input
+    |> String.split("\n", trim: true)
+    |> Enum.map(fn line -> calibration(line, pattern) end)
+    |> Enum.sum()
   end
 
   defp calibration(line, pattern) do
