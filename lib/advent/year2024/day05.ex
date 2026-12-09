@@ -5,28 +5,21 @@ defmodule Advent.Year2024.Day05 do
     [rules, updates] = get_data(input)
 
     updates
-    |> TaskProcessor.process_items(fn update ->
-      is_correct = analyse_update(update, rules)
-      if is_correct, do: ListUtils.middle(update), else: 0
+    |> Enum.map(fn update ->
+      if analyse_update(update, rules), do: AocKit.List.middle(update), else: 0
     end)
-    |> Enum.reduce(0, fn {:ok, page}, acc ->
-      acc + page
-    end)
+    |> Enum.sum()
   end
 
   def part2(input) do
     [rules, updates] = get_data(input)
 
-    updates
-    |> TaskProcessor.process_items(fn update ->
-      update
-      |> sort_update(rules)
-      |> ListUtils.middle()
-    end)
-    |> Enum.reduce(0, fn {:ok, page}, acc ->
-      acc + page
-    end)
-    |> Kernel.-(part1(input))
+    sorted =
+      updates
+      |> Enum.map(fn update -> update |> sort_update(rules) |> AocKit.List.middle() end)
+      |> Enum.sum()
+
+    sorted - part1(input)
   end
 
   def analyse_update([], _rules) do
