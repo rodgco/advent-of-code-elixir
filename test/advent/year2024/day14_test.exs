@@ -27,12 +27,14 @@ defmodule Advent.Year2024.Day14Test do
   end
 
   @tag :"y2024.d14.p2"
-  test "part2" do
+  test "part2 finds the first second where no robots overlap" do
     input = """
+    p=0,0 v=1,0
+    p=1,0 v=0,0
     """
 
-    result = part2(input)
+    result = first_clear_second(input, {11, 7})
 
-    assert result
+    assert 2 === result
   end
 end

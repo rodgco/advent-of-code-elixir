@@ -4,8 +4,20 @@ defmodule Advent.Year2024.Day14 do
   """
   def part1(input), do: safety_factor(input, 100, {101, 103})
 
-  def part2(input) do
-    input
+  @doc """
+  The first second at which no two robots share a tile, which is when they draw
+  the Easter egg picture.
+  """
+  def part2(input), do: first_clear_second(input, {101, 103})
+
+  @doc false
+  def first_clear_second(input, {width, height} = bounds) do
+    robots = parse_input(input)
+
+    Enum.find(1..(width * height), fn seconds ->
+      positions = Enum.map(robots, &position(&1, seconds, bounds))
+      length(Enum.uniq(positions)) == length(positions)
+    end)
   end
 
   @doc false
