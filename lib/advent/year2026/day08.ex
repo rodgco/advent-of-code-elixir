@@ -1,4 +1,6 @@
 defmodule Advent.Year2026.Day08 do
+  alias AocKit.Parse
+
   @doc """
   Returns the password generated from the seed.
   """
@@ -68,13 +70,7 @@ defmodule Advent.Year2026.Day08 do
   end
 
   defp parse_input(input) do
-    fields =
-      input
-      |> String.split("\n", trim: true)
-      |> Map.new(fn line ->
-        [key, value] = String.split(line, ": ", parts: 2)
-        {key, String.trim(value)}
-      end)
+    fields = Parse.key_values(input)
 
     %{
       seed: Map.fetch!(fields, "Seed"),

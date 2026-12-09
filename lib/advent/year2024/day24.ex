@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day24 do
+  alias AocKit.Parse
+
   @doc """
   The number on the wires starting with `z` once the circuit settles.
   """
@@ -194,11 +196,11 @@ defmodule Advent.Year2024.Day24 do
 
   @doc false
   def parse_input(input) do
-    [wire_block, gate_block] = String.split(input, "\n\n", parts: 2)
+    [wire_block, gate_block] = Parse.blocks(input, parts: 2)
 
     wires =
       wire_block
-      |> String.split("\n", trim: true)
+      |> Parse.lines()
       |> Map.new(fn line ->
         [name, value] = String.split(line, ": ")
         {name, String.to_integer(value)}
@@ -206,7 +208,7 @@ defmodule Advent.Year2024.Day24 do
 
     gates =
       gate_block
-      |> String.split("\n", trim: true)
+      |> Parse.lines()
       |> Enum.map(fn line ->
         [left, op, right, out] = Regex.run(~r/(\w+) (AND|OR|XOR) (\w+) -> (\w+)/, line) |> tl()
         {left, op, right, out}

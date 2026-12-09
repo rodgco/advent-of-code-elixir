@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day06 do
+  alias AocKit.Parse
+
   def part1(input) do
     map = get_plane(input)
     pos = Plane.find(map, "^")
@@ -116,7 +118,7 @@ defmodule Advent.Year2024.Day06 do
   defp wall?({_width, _height, walls, _start}, position), do: MapSet.member?(walls, position)
 
   defp parse_grid(input) do
-    rows = input |> String.split("\n", trim: true) |> Enum.map(&String.codepoints/1)
+    rows = input |> Parse.lines() |> Enum.map(&String.codepoints/1)
     height = length(rows)
     width = rows |> hd() |> length()
 
@@ -159,10 +161,9 @@ defmodule Advent.Year2024.Day06 do
 
   defp get_plane(input) do
     input
-    |> Input.to_tuples(fn line ->
-      String.codepoints(line)
-      |> List.to_tuple()
-    end)
+    |> Parse.lines()
+    |> Enum.map(fn line -> line |> String.codepoints() |> List.to_tuple() end)
+    |> List.to_tuple()
     |> Plane.new()
   end
 end

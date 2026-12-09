@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day16 do
+  alias AocKit.Parse
+
   @doc """
   Lowest score to reach the end of the maze.
   """
@@ -93,7 +95,7 @@ defmodule Advent.Year2024.Day16 do
   end
 
   defp parse_input(input) do
-    grid = input |> String.split("\n", trim: true) |> Enum.map(&String.codepoints/1)
+    grid = input |> Parse.lines() |> Enum.map(&String.codepoints/1)
 
     walls =
       for {row, y} <- Enum.with_index(grid),

@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day18 do
+  alias AocKit.Parse
+
   @directions %{"R" => {1, 0}, "L" => {-1, 0}, "U" => {0, -1}, "D" => {0, 1}}
 
   @doc """
@@ -38,7 +40,7 @@ defmodule Advent.Year2023.Day18 do
   @doc false
   def parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.map(fn line ->
       [direction, distance, colour] = Regex.run(~r/^(\w) (\d+) \((#[0-9a-f]+)\)/, line) |> tl()
       {direction, String.to_integer(distance), colour}

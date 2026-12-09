@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day24 do
+  alias AocKit.Parse
+
   @low 200_000_000_000_000
   @high 400_000_000_000_000
 
@@ -53,12 +55,9 @@ defmodule Advent.Year2023.Day24 do
   @doc false
   def parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.map(fn line ->
-      [px, py, pz, vx, vy, vz] =
-        ~r/-?\d+/
-        |> Regex.scan(line)
-        |> Enum.map(fn [number] -> String.to_integer(number) end)
+      [px, py, pz, vx, vy, vz] = Parse.ints(line, signed: true)
 
       %{position: {px, py, pz}, velocity: {vx, vy, vz}}
     end)

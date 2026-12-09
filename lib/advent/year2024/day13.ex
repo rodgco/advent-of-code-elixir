@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day13 do
+  alias AocKit.Parse
+
   @doc """
   Fewest tokens needed to win every winnable prize.
   """
@@ -23,7 +25,7 @@ defmodule Advent.Year2024.Day13 do
   # Solves the two equations exactly: A button presses cost 3 tokens, B costs 1.
   def parse_input(input, offset \\ 0) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.chunk_every(3)
     |> Enum.flat_map(fn [button_a, button_b, prize] ->
       [ax, ay] = numbers(button_a)
@@ -56,5 +58,5 @@ defmodule Advent.Year2024.Day13 do
   end
 
   defp numbers(line),
-    do: Regex.scan(~r/\d+/, line) |> Enum.map(fn [n] -> String.to_integer(n) end)
+    do: Parse.ints(line)
 end

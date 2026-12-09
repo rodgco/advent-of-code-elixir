@@ -1,4 +1,7 @@
 defmodule Advent.Year2026.Day03 do
+  alias AocKit.Parse
+  alias AocKit.Number
+
   import Bitwise
 
   @doc """
@@ -31,7 +34,7 @@ defmodule Advent.Year2026.Day03 do
         dy = y2 - y1
         shared = band(elem(rows, y1), elem(rows, y2))
 
-        acc + popcount(band(shared, shared >>> dy))
+        acc + Number.popcount(band(shared, shared >>> dy))
     end
   end
 
@@ -63,10 +66,8 @@ defmodule Advent.Year2026.Day03 do
 
   defp tree?(_rows, _width, _height, _x, _y), do: false
 
-  defp popcount(bits), do: bits |> Integer.digits(2) |> Enum.sum()
-
   defp parse_input(input) do
-    lines = String.split(input, "\n", trim: true)
+    lines = Parse.lines(input)
     rows = lines |> Enum.map(&row_mask/1) |> List.to_tuple()
 
     width = lines |> Enum.map(&String.length/1) |> Enum.max()

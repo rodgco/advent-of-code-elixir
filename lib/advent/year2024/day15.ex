@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day15 do
+  alias AocKit.Parse
+
   @doc """
   Sums the GPS coordinates of every box after the robot has moved.
   """
@@ -20,11 +22,11 @@ defmodule Advent.Year2024.Day15 do
   end
 
   defp parse_wide_input(input) do
-    [map, moves] = String.split(input, "\n\n", parts: 2)
+    [map, moves] = Parse.blocks(input, parts: 2)
 
     {cells, robot} =
       map
-      |> String.split("\n", trim: true)
+      |> Parse.lines()
       |> Enum.with_index()
       |> Enum.reduce({%{}, nil}, fn {row, y}, {cells, robot} ->
         row
@@ -187,11 +189,11 @@ defmodule Advent.Year2024.Day15 do
 
   @doc false
   def parse_input(input) do
-    [map, moves] = String.split(input, "\n\n", parts: 2)
+    [map, moves] = Parse.blocks(input, parts: 2)
 
     cells =
       map
-      |> String.split("\n", trim: true)
+      |> Parse.lines()
       |> Enum.with_index()
       |> Enum.flat_map(fn {row, y} ->
         row
@@ -214,7 +216,7 @@ defmodule Advent.Year2024.Day15 do
   defp find_robot(map) do
     {x, y} =
       map
-      |> String.split("\n", trim: true)
+      |> Parse.lines()
       |> Enum.with_index()
       |> Enum.flat_map(fn {row, y} ->
         row

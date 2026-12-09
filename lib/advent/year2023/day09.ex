@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day09 do
+  alias AocKit.Parse
+
   @doc """
   Sum of the extrapolated next value of every history.
   """
@@ -37,10 +39,6 @@ defmodule Advent.Year2023.Day09 do
 
   @doc false
   def parse_input(input) do
-    input
-    |> String.split("\n", trim: true)
-    |> Enum.map(fn line ->
-      line |> String.split(" ", trim: true) |> Enum.map(&String.to_integer/1)
-    end)
+    Parse.int_rows(input, signed: true)
   end
 end

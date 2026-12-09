@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day02 do
+  alias AocKit.Parse
+
   @maximum %{"red" => 12, "green" => 13, "blue" => 14}
 
   @doc """
@@ -41,7 +43,7 @@ defmodule Advent.Year2023.Day02 do
   @doc false
   def parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.map(fn line ->
       [game, rounds] = String.split(line, ": ")
       id = game |> String.replace("Game ", "") |> String.to_integer()

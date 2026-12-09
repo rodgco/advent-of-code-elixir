@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day03 do
+  alias AocKit.Parse
+
   @doc """
   Sum of the part numbers: numbers touching a symbol.
   """
@@ -85,5 +87,5 @@ defmodule Advent.Year2023.Day03 do
   end
 
   @doc false
-  def parse_input(input), do: String.split(input, "\n", trim: true)
+  def parse_input(input), do: Parse.lines(input)
 end

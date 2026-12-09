@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day05 do
+  alias AocKit.Parse
+
   def part1(input) do
     [rules, updates] = get_data(input)
 
@@ -57,18 +59,18 @@ defmodule Advent.Year2024.Day05 do
 
     rules =
       rules
-      |> Input.to_list(fn rule ->
-        String.split(rule, "|", trim: true)
-        |> Enum.map(&String.to_integer(&1))
+      |> Parse.lines()
+      |> Enum.map(fn rule ->
+        rule
+        |> String.split("|", trim: true)
+        |> Enum.map(&String.to_integer/1)
         |> List.to_tuple()
       end)
 
     updates =
       updates
-      |> Input.to_list(fn update ->
-        String.split(update, ",", trim: true)
-        |> Enum.map(&String.to_integer(&1))
-      end)
+      |> Parse.lines()
+      |> Enum.map(&Parse.ints/1)
 
     [rules, updates]
   end

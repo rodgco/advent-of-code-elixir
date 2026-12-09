@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day21 do
+  alias AocKit.Parse
+
   @doc """
   Garden plots reachable in exactly 64 steps.
   """
@@ -52,7 +54,7 @@ defmodule Advent.Year2023.Day21 do
 
   @doc false
   def parse_input(input) do
-    rows = input |> String.split("\n", trim: true) |> Enum.map(&String.codepoints/1)
+    rows = input |> Parse.lines() |> Enum.map(&String.codepoints/1)
 
     walls =
       for {row, y} <- Enum.with_index(rows),

@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day10 do
+  alias AocKit.Parse
+
   @pipes %{
     "|" => [{0, -1}, {0, 1}],
     "-" => [{-1, 0}, {1, 0}],
@@ -90,7 +92,7 @@ defmodule Advent.Year2023.Day10 do
   @doc false
   def parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.with_index()
     |> Enum.flat_map(fn {row, y} ->
       row

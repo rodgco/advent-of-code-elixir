@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day17 do
+  alias AocKit.Parse
+
   @doc """
   Least heat loss with moves of one to three steps before turning.
   """
@@ -91,7 +93,7 @@ defmodule Advent.Year2023.Day17 do
   @doc false
   def parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.with_index()
     |> Enum.flat_map(fn {row, y} ->
       row

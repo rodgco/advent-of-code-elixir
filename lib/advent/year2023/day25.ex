@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day25 do
+  alias AocKit.Parse
+
   @doc """
   Product of the two group sizes after cutting the three wires.
   """
@@ -101,7 +103,7 @@ defmodule Advent.Year2023.Day25 do
   @doc false
   def parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.reduce(%{}, fn line, graph ->
       [name, neighbours] = String.split(line, ": ")
       neighbours = String.split(neighbours, " ")

@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day18 do
+  alias AocKit.Parse
+
   @doc """
   Shortest path after the first 1024 bytes have fallen.
   """
@@ -61,7 +63,7 @@ defmodule Advent.Year2024.Day18 do
   @doc false
   def parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.map(fn line ->
       [x, y] = String.split(line, ",")
       {String.to_integer(x), String.to_integer(y)}

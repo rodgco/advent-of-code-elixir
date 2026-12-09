@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day23 do
+  alias AocKit.Parse
+
   @slopes %{?^ => {0, -1}, ?v => {0, 1}, ?< => {-1, 0}, ?> => {1, 0}}
 
   @doc """
@@ -94,7 +96,7 @@ defmodule Advent.Year2023.Day23 do
 
   @doc false
   def parse_input(input) do
-    rows = input |> String.split("\n", trim: true) |> Enum.map(&String.to_charlist/1)
+    rows = input |> Parse.lines() |> Enum.map(&String.to_charlist/1)
 
     cells =
       for {row, y} <- Enum.with_index(rows),

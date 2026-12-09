@@ -1,4 +1,8 @@
 defmodule Advent.Year2024.Day21 do
+  alias AocKit.Memo
+
+  alias AocKit.Parse
+
   @numeric %{
     keys: %{
       "7" => {0, 0},
@@ -42,33 +46,25 @@ defmodule Advent.Year2024.Day21 do
   end
 
   defp complexity(code, pads) do
-    :ets.new(:keypad, [:named_table, :public, :set])
+    cost =
+      Memo.memo(fn
+        _recur, {code, _pad, 0} ->
+          byte_size(code)
 
-    code
-    |> cost(@numeric, pads)
-    |> tap(fn _ -> :ets.delete(:keypad) end)
+        recur, {code, pad, pads} ->
+          code
+          |> transitions()
+          |> Enum.map(fn transition -> cheapest(transition, pad, pads, recur) end)
+          |> Enum.sum()
+      end)
+
+    cost.({code, @numeric, pads})
   end
 
-  # `pads` counts this keypad and every keypad above it: with zero pads left the
-  # human presses the keys directly.
-  defp cost(code, _pad, 0), do: byte_size(code)
-
-  defp cost(code, pad, pads) do
-    case :ets.lookup(:keypad, {code, pads}) do
-      [{_key, total}] ->
-        total
-
-      [] ->
-        total = code |> transitions() |> Enum.map(&cheapest(&1, pad, pads)) |> Enum.sum()
-        :ets.insert(:keypad, {{code, pads}, total})
-        total
-    end
-  end
-
-  defp cheapest({from, to}, pad, pads) do
+  defp cheapest({from, to}, pad, pads, recur) do
     pad
     |> paths(from, to)
-    |> Enum.map(fn path -> cost(path <> "A", @directional, pads - 1) end)
+    |> Enum.map(fn path -> recur.({path <> "A", @directional, pads - 1}) end)
     |> Enum.min()
   end
 
@@ -114,7 +110,7 @@ defmodule Advent.Year2024.Day21 do
 
   defp parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.map(fn code ->
       value = code |> String.replace(~r/\D/, "") |> String.to_integer()
       {code, value}

@@ -1,4 +1,6 @@
 defmodule Advent.Year2026.Day07 do
+  alias AocKit.Parse
+
   @doc """
   Returns the coordinates of the `SHOVEL` as an `"x,y"` string.
   """
@@ -209,7 +211,7 @@ defmodule Advent.Year2026.Day07 do
   @doc false
   def parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.map(&parse_rule(String.trim(&1)))
   end
 

@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day12 do
+  alias AocKit.Parse
+
   @doc """
   Sums area times perimeter over all regions.
   """
@@ -113,7 +115,7 @@ defmodule Advent.Year2024.Day12 do
 
   defp parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.with_index()
     |> Enum.flat_map(fn {row, y} ->
       row

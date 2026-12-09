@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day05 do
+  alias AocKit.Parse
+
   @doc """
   Lowest location for the individual seeds.
   """
@@ -58,22 +60,20 @@ defmodule Advent.Year2023.Day05 do
 
   @doc false
   def parse_input(input) do
-    [seed_line | block_lines] = String.split(input, "\n\n", trim: true)
+    [seed_line | block_lines] = Parse.blocks(input)
 
     seeds =
       seed_line
       |> String.replace("seeds: ", "")
-      |> String.split(" ", trim: true)
-      |> Enum.map(&String.to_integer/1)
+      |> Parse.ints()
 
     blocks =
       Enum.map(block_lines, fn block ->
         block
-        |> String.split("\n", trim: true)
+        |> Parse.lines()
         |> tl()
         |> Enum.map(fn line ->
-          [destination, source, size] =
-            line |> String.split(" ", trim: true) |> Enum.map(&String.to_integer/1)
+          [destination, source, size] = Parse.ints(line)
 
           {source, source + size, destination - source}
         end)

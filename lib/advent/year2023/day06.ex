@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day06 do
+  alias AocKit.Parse
+
   @doc """
   Product of the number of ways to beat each race's record.
   """
@@ -65,10 +67,8 @@ defmodule Advent.Year2023.Day06 do
   def parse_input(input) do
     [times, distances] =
       input
-      |> String.split("\n", trim: true)
-      |> Enum.map(fn line ->
-        line |> String.replace(~r/\D+/, " ") |> String.split(" ", trim: true)
-      end)
+      |> Parse.lines()
+      |> Enum.map(&Parse.words(&1 |> String.replace(~r/\D+/, " ")))
 
     {times, distances}
   end

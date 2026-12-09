@@ -21,6 +21,7 @@ defmodule Advent.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
+      {:aoc_kit, path: "../aoc_kit"},
       {:igniter, "~> 0.3"},
       {:tz, "~> 0.28"},
       {:benchee, "~> 1.3"},

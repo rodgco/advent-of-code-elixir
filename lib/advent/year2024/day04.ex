@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day04 do
+  alias AocKit.Parse
+
   def part1(input) do
     plane = get_plane(input)
 
@@ -36,11 +38,14 @@ defmodule Advent.Year2024.Day04 do
 
   defp get_plane(input) do
     input
-    |> Input.to_tuples(fn line ->
-      String.codepoints(line)
-      |> Enum.map(&String.to_atom(&1))
+    |> Parse.lines()
+    |> Enum.map(fn line ->
+      line
+      |> String.codepoints()
+      |> Enum.map(&String.to_atom/1)
       |> List.to_tuple()
     end)
+    |> List.to_tuple()
     |> Plane.new()
   end
 end

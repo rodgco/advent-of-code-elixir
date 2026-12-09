@@ -1,4 +1,7 @@
 defmodule Advent.Year2023.Day08 do
+  alias AocKit.Parse
+  alias AocKit.Number
+
   @doc """
   Steps from `AAA` to `ZZZ`.
   """
@@ -20,10 +23,8 @@ defmodule Advent.Year2023.Day08 do
     |> Enum.map(fn node ->
       steps(instructions, nodes, node, fn name -> String.ends_with?(name, "Z") end)
     end)
-    |> Enum.reduce(&lowest_common_multiple/2)
+    |> Number.lcm_of()
   end
-
-  defp lowest_common_multiple(a, b), do: div(a, Integer.gcd(a, b)) * b
 
   defp steps(instructions, nodes, start, finished?) do
     walk(instructions, nodes, start, 0, 0, finished?)
@@ -44,7 +45,7 @@ defmodule Advent.Year2023.Day08 do
 
   @doc false
   def parse_input(input) do
-    [instruction_line | node_lines] = String.split(input, "\n", trim: true)
+    [instruction_line | node_lines] = Parse.lines(input)
 
     nodes =
       node_lines

@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day16 do
+  alias AocKit.Parse
+
   @doc """
   Tiles energised by the beam entering at the top left.
   """
@@ -50,7 +52,7 @@ defmodule Advent.Year2023.Day16 do
   @doc false
   def parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.with_index()
     |> Enum.flat_map(fn {row, y} ->
       row

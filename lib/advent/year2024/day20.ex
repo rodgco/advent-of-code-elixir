@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day20 do
+  alias AocKit.Parse
+
   @doc """
   Counts the cheats of up to 2 picoseconds that save at least 100.
   """
@@ -66,7 +68,7 @@ defmodule Advent.Year2024.Day20 do
   defp neighbours({x, y}), do: [{x + 1, y}, {x - 1, y}, {x, y + 1}, {x, y - 1}]
 
   defp parse_input(input) do
-    rows = input |> String.split("\n", trim: true) |> Enum.map(&String.codepoints/1)
+    rows = input |> Parse.lines() |> Enum.map(&String.codepoints/1)
 
     track =
       for {row, y} <- Enum.with_index(rows),

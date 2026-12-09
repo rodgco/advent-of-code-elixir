@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day19 do
+  alias AocKit.Parse
+
   @doc """
   How many designs can be made from the available towels.
   """
@@ -48,13 +50,13 @@ defmodule Advent.Year2024.Day19 do
 
   @doc false
   def parse_input(input) do
-    [patterns, designs] = String.split(input, "\n\n", parts: 2)
+    [patterns, designs] = Parse.blocks(input, parts: 2)
 
     patterns =
       patterns
       |> String.split(",", trim: true)
       |> Enum.map(&String.trim/1)
 
-    {patterns, String.split(designs, "\n", trim: true) |> Enum.map(&String.trim/1)}
+    {patterns, Parse.lines(designs, trim: true)}
   end
 end

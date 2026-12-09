@@ -1,4 +1,6 @@
 defmodule Advent.Year2026.Day06 do
+  alias AocKit.Parse
+
   # Lights 1, 2 and 3 and the coordinates they must end up at.
   @anchors [{1, {47, 30}}, {2, {29, 59}}, {3, {56, 35}}]
 
@@ -131,7 +133,7 @@ defmodule Advent.Year2026.Day06 do
 
   defp parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.reduce(%{}, fn line, adjacency ->
       [from, to] = String.split(line, "-")
       light = String.to_integer(from)

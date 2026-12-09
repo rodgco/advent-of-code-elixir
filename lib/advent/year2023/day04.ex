@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day04 do
+  alias AocKit.Parse
+
   @doc """
   Points of every scratchcard: one point for the first match, doubled after.
   """
@@ -45,7 +47,7 @@ defmodule Advent.Year2023.Day04 do
   @doc false
   def parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.map(fn line ->
       [card, numbers] = String.split(line, ": ")
       id = card |> String.replace("Card ", "") |> String.trim() |> String.to_integer()
@@ -56,6 +58,6 @@ defmodule Advent.Year2023.Day04 do
   end
 
   defp split_numbers(text) do
-    text |> String.split(" ", trim: true) |> Enum.map(&String.to_integer/1)
+    Parse.ints(text)
   end
 end

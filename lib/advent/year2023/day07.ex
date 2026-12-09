@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day07 do
+  alias AocKit.Parse
+
   @cards "23456789TJQKA"
 
   @doc """
@@ -70,7 +72,7 @@ defmodule Advent.Year2023.Day07 do
   @doc false
   def parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.map(fn line ->
       [hand, bid] = String.split(line, " ")
       {hand, String.to_integer(bid)}

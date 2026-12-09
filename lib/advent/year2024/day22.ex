@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day22 do
+  alias AocKit.Parse
+
   @modulus 16_777_216
 
   @doc """
@@ -65,6 +67,6 @@ defmodule Advent.Year2024.Day22 do
 
   @doc false
   def parse_input(input) do
-    input |> String.split("\n", trim: true) |> Enum.map(&String.to_integer/1)
+    input |> Parse.lines() |> Enum.map(&String.to_integer/1)
   end
 end

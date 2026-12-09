@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day14 do
+  alias AocKit.Parse
+
   @doc """
   Load on the north support beam after tilting the platform north.
   """
@@ -71,6 +73,6 @@ defmodule Advent.Year2023.Day14 do
 
   @doc false
   def parse_input(input) do
-    input |> String.split("\n", trim: true) |> Enum.map(&String.codepoints/1)
+    input |> Parse.lines() |> Enum.map(&String.codepoints/1)
   end
 end

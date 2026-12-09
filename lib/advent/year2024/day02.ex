@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day02 do
+  alias AocKit.Parse
+
   def part1(input) do
     input
     |> process_input()
@@ -19,14 +21,12 @@ defmodule Advent.Year2024.Day02 do
 
   defp process_input(list) do
     list
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.map(fn line -> split_and_convert_entry(line) end)
   end
 
   defp split_and_convert_entry(report) do
-    report
-    |> String.split(" ", trim: true)
-    |> Enum.map(fn level -> String.to_integer(level) end)
+    Parse.ints(report)
   end
 
   defp is_safe?(report) do

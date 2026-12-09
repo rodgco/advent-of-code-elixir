@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day19 do
+  alias AocKit.Parse
+
   @doc """
   Sum of the ratings of every accepted part.
   """
@@ -41,11 +43,11 @@ defmodule Advent.Year2023.Day19 do
 
   @doc false
   def parse_input(input) do
-    [workflow_block, parts_block] = String.split(input, "\n\n", parts: 2)
+    [workflow_block, parts_block] = Parse.blocks(input, parts: 2)
 
     workflows =
       workflow_block
-      |> String.split("\n", trim: true)
+      |> Parse.lines()
       |> Map.new(fn line ->
         [name, rules] = Regex.run(~r/^(\w+)\{(.*)\}$/, line) |> tl()
         {name, parse_rules(String.split(rules, ","))}
@@ -53,7 +55,7 @@ defmodule Advent.Year2023.Day19 do
 
     parts =
       parts_block
-      |> String.split("\n", trim: true)
+      |> Parse.lines()
       |> Enum.map(fn line ->
         Regex.scan(~r/([xmas])=(\d+)/, line)
         |> Map.new(fn [_, field, value] -> {String.to_atom(field), String.to_integer(value)} end)

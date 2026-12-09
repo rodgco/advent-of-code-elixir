@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day08 do
+  alias AocKit.Parse
+
   @doc """
   Counts the antinodes created by pairs of same-frequency antennas.
   """
@@ -59,7 +61,7 @@ defmodule Advent.Year2024.Day08 do
   defp inside?({width, height}, {x, y}), do: x in 0..(width - 1)//1 and y in 0..(height - 1)//1
 
   defp parse_input(input) do
-    rows = input |> String.split("\n", trim: true) |> Enum.map(&String.codepoints/1)
+    rows = input |> Parse.lines() |> Enum.map(&String.codepoints/1)
 
     antennas =
       for {row, y} <- Enum.with_index(rows),

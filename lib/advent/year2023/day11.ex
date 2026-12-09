@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day11 do
+  alias AocKit.Parse
+
   @doc """
   Sum of the distances between every pair of galaxies with the map expanded
   twice.
@@ -39,7 +41,7 @@ defmodule Advent.Year2023.Day11 do
 
   @doc false
   def parse_input(input) do
-    rows = input |> String.split("\n", trim: true) |> Enum.map(&String.codepoints/1)
+    rows = input |> Parse.lines() |> Enum.map(&String.codepoints/1)
     height = length(rows)
     width = rows |> hd() |> length()
 

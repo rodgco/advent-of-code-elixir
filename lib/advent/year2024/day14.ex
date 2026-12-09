@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day14 do
+  alias AocKit.Parse
+
   @doc """
   Safety factor after 100 seconds.
   """
@@ -50,10 +52,10 @@ defmodule Advent.Year2024.Day14 do
 
   defp parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.map(fn line ->
       [px, py, vx, vy] =
-        Regex.scan(~r/-?\d+/, line) |> Enum.map(fn [n] -> String.to_integer(n) end)
+        Parse.ints(line, signed: true)
 
       %{position: {px, py}, velocity: {vx, vy}}
     end)

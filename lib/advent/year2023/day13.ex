@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day13 do
+  alias AocKit.Parse
+
   @doc """
   Sum of the mirror lines of every pattern.
   """
@@ -56,8 +58,6 @@ defmodule Advent.Year2023.Day13 do
 
   @doc false
   def parse_input(input) do
-    input
-    |> String.split("\n\n", trim: true)
-    |> Enum.map(&String.split(&1, "\n", trim: true))
+    Parse.line_blocks(input)
   end
 end

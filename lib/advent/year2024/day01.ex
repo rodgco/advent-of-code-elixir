@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day01 do
+  alias AocKit.Parse
+
   def part1(input) do
     {list1, list2} = extract_list(input)
 
@@ -19,9 +21,7 @@ defmodule Advent.Year2024.Day01 do
 
   defp extract_list(list) do
     list
-    |> Input.to_list()
-    |> Input.split_items(" ", trim: true)
-    |> Input.convert_items([:integer, :integer])
+    |> Parse.int_rows()
     |> Stream.map(&List.to_tuple(&1))
     |> Enum.unzip()
   end

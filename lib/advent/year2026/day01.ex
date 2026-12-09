@@ -1,4 +1,6 @@
 defmodule Advent.Year2026.Day01 do
+  alias AocKit.Parse
+
   @doc """
   Multiplies the three IDs that appear most often in the list.
   """
@@ -27,7 +29,7 @@ defmodule Advent.Year2026.Day01 do
 
   defp parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.map(&String.to_integer/1)
   end
 end

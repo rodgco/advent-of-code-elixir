@@ -1,10 +1,12 @@
 defmodule Advent.Year2026.Day04 do
+  alias AocKit.Parse
+
   @doc """
   Sums the fewest printer instructions needed to reprint every barcode.
   """
   def part1(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.map(&min_instructions/1)
     |> Enum.sum()
   end
@@ -16,7 +18,7 @@ defmodule Advent.Year2026.Day04 do
   def part2(input) do
     barcode =
       input
-      |> String.split("\n", trim: true)
+      |> Parse.lines()
       |> Enum.join()
 
     barcode

@@ -1,4 +1,7 @@
 defmodule Advent.Year2023.Day20 do
+  alias AocKit.Parse
+  alias AocKit.Number
+
   @doc """
   Product of the low and high pulses sent in a thousand button presses.
   """
@@ -88,7 +91,7 @@ defmodule Advent.Year2023.Day20 do
   def parse_input(input) do
     edges =
       input
-      |> String.split("\n", trim: true)
+      |> Parse.lines()
       |> Enum.map(fn line ->
         [module, destination_list] = String.split(line, " -> ")
         name = module |> String.trim_leading("%") |> String.trim_leading("&")
@@ -162,8 +165,6 @@ defmodule Advent.Year2023.Day20 do
 
     cycle.(cycle, machine)
     |> Map.values()
-    |> Enum.reduce(&least_common_multiple/2)
+    |> Number.lcm_of()
   end
-
-  defp least_common_multiple(first, second), do: div(first, Integer.gcd(first, second)) * second
 end

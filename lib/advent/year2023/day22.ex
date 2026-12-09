@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day22 do
+  alias AocKit.Parse
+
   @doc """
   Bricks that can be disintegrated without anything falling.
   """
@@ -53,7 +55,7 @@ defmodule Advent.Year2023.Day22 do
   @doc false
   def parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.with_index()
     |> Enum.map(fn {line, id} ->
       [_, x1, y1, z1, x2, y2, z2] =

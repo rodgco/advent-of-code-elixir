@@ -1,4 +1,6 @@
 defmodule Advent.Year2023.Day01 do
+  alias AocKit.Parse
+
   @digits %{
     "one" => 1,
     "two" => 2,
@@ -16,7 +18,7 @@ defmodule Advent.Year2023.Day01 do
   """
   def part1(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.map(&calibration(&1, ~r/\d/))
     |> Enum.sum()
   end
@@ -28,7 +30,7 @@ defmodule Advent.Year2023.Day01 do
     pattern = ~r/(\d|one|two|three|four|five|six|seven|eight|nine)/
 
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.map(fn line -> calibration(line, pattern) end)
     |> Enum.sum()
   end

@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day25 do
+  alias AocKit.Parse
+
   @doc """
   Number of key and lock pairs that fit together.
   """
@@ -22,9 +24,9 @@ defmodule Advent.Year2024.Day25 do
   def parse_input(input) do
     schematics =
       input
-      |> String.split("\n\n", trim: true)
+      |> Parse.blocks()
       |> Enum.map(fn schematic ->
-        schematic |> String.split("\n", trim: true) |> Enum.map(&String.codepoints/1)
+        schematic |> Parse.lines() |> Enum.map(&String.codepoints/1)
       end)
 
     locks = for rows <- schematics, hd(hd(rows)) == "#", do: heights(rows)

@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day23 do
+  alias AocKit.Parse
+
   @doc """
   Triangles that include at least one computer whose name starts with `t`.
   """
@@ -54,7 +56,7 @@ defmodule Advent.Year2024.Day23 do
   @doc false
   def parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.reduce(%{}, fn line, graph ->
       [a, b] = String.split(line, "-")
 

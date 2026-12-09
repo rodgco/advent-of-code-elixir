@@ -1,4 +1,7 @@
 defmodule Advent.Year2024.Day07 do
+  alias AocKit.Parse
+  alias AocKit.Number
+
   def part1(input) do
     operators = [&+/2, &*/2]
 
@@ -12,7 +15,7 @@ defmodule Advent.Year2024.Day07 do
       calibrated =
         0..(2 ** length(rest))
         |> Enum.reduce_while(false, fn number, acc ->
-          operations = Numbers.to_bit_list(number, length(rest))
+          operations = Number.bits(number, length(rest))
 
           result =
             rest
@@ -76,10 +79,7 @@ defmodule Advent.Year2024.Day07 do
 
   defp parse_input(input) do
     input
-    |> Input.to_list(fn line ->
-      line
-      |> String.split(~r/\s|:/, trim: true)
-      |> Enum.map(&String.to_integer(&1))
-    end)
+    |> Parse.lines()
+    |> Enum.map(&Parse.ints/1)
   end
 end

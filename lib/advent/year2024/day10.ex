@@ -1,4 +1,6 @@
 defmodule Advent.Year2024.Day10 do
+  alias AocKit.Parse
+
   @doc """
   Sums the scores of all trailheads.
   """
@@ -43,7 +45,7 @@ defmodule Advent.Year2024.Day10 do
 
   defp parse_input(input) do
     input
-    |> String.split("\n", trim: true)
+    |> Parse.lines()
     |> Enum.with_index()
     |> Enum.flat_map(fn {row, y} ->
       row
