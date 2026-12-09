@@ -5,9 +5,10 @@ defmodule Advent.Year2023.Day11 do
   """
   def part1(input), do: total_distance(input, 2)
 
-  def part2(input) do
-    input
-  end
+  @doc """
+  Same, with the empty rows and columns a million times bigger.
+  """
+  def part2(input), do: total_distance(input, 1_000_000)
 
   @doc false
   def total_distance(input, expansion) do

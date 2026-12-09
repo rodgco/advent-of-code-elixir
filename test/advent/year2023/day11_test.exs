@@ -23,4 +23,28 @@ defmodule Advent.Year2023.Day11Test do
 
     assert 374 === result
   end
+
+  @tag :"y2023.d11.p2"
+  test "part2" do
+    input = """
+    ...#......
+    .......#..
+    #.........
+    ..........
+    ......#...
+    .#........
+    .........#
+    ..........
+    .......#..
+    #...#.....
+    """
+
+    result = total_distance(input, 10)
+
+    assert 1030 === result
+
+    result = total_distance(input, 100)
+
+    assert 8410 === result
+  end
 end
