@@ -78,7 +78,53 @@ defmodule Advent.Year2023.Day19 do
     end)
   end
 
+  @doc """
+  Number of distinct rating combinations that are accepted.
+  """
   def part2(input) do
-    input
+    {workflows, _parts} = parse_input(input)
+
+    ranges = Map.new([:x, :m, :a, :s], fn field -> {field, {1, 4000}} end)
+
+    count(workflows, "in", ranges)
+  end
+
+  defp count(_workflows, "A", ranges) do
+    Enum.map([:x, :m, :a, :s], fn field -> ranges |> Map.fetch!(field) |> width() end)
+    |> Enum.product()
+  end
+
+  defp count(_workflows, "R", _ranges), do: 0
+
+  defp count(workflows, name, ranges),
+    do: count_rules(Map.fetch!(workflows, name), ranges, workflows)
+
+  defp count_rules([rule], ranges, workflows), do: count(workflows, target(rule), ranges)
+
+  defp count_rules([{field, operator, value, destination} | rest], ranges, workflows) do
+    {low, high} = Map.fetch!(ranges, field)
+
+    {inside, outside} =
+      case operator do
+        "<" ->
+          {%{ranges | field => {low, min(high, value - 1)}},
+           %{ranges | field => {max(low, value), high}}}
+
+        ">" ->
+          {%{ranges | field => {max(low, value + 1), high}},
+           %{ranges | field => {low, min(high, value)}}}
+      end
+
+    accepted = if nonempty?(inside, field), do: count(workflows, destination, inside), else: 0
+    rest_count = if nonempty?(outside, field), do: count_rules(rest, outside, workflows), else: 0
+
+    accepted + rest_count
+  end
+
+  defp width({low, high}), do: max(0, high - low + 1)
+
+  defp nonempty?(ranges, field) do
+    {low, high} = Map.fetch!(ranges, field)
+    low <= high
   end
 end
