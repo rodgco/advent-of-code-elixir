@@ -61,7 +61,25 @@ defmodule Advent.Year2023.Day16 do
     |> Map.new()
   end
 
+  @doc """
+  The most tiles any single beam can energise, from every edge.
+  """
   def part2(input) do
-    input
+    grid = parse_input(input)
+    {width, height} = bounds(grid)
+
+    starts =
+      Enum.flat_map(0..(width - 1), fn x -> [{{x, 0}, {0, 1}}, {{x, height - 1}, {0, -1}}] end) ++
+        Enum.flat_map(0..(height - 1), fn y -> [{{0, y}, {1, 0}}, {{width - 1, y}, {-1, 0}}] end)
+
+    starts
+    |> Enum.map(&energised(grid, &1))
+    |> Enum.max()
+  end
+
+  defp bounds(grid) do
+    xs = Enum.map(grid, fn {{x, _y}, _cell} -> x end)
+    ys = Enum.map(grid, fn {{_x, y}, _cell} -> y end)
+    {Enum.max(xs) + 1, Enum.max(ys) + 1}
   end
 end

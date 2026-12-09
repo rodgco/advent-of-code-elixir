@@ -21,4 +21,9 @@ defmodule Advent.Year2023.Day16Test do
   test "part1" do
     assert 46 === part1(@example)
   end
+
+  @tag :"y2023.d16.p2"
+  test "part2" do
+    assert 51 === part2(@example)
+  end
 end
