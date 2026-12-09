@@ -71,7 +71,37 @@ defmodule Advent.Year2023.Day22 do
     end)
   end
 
+  @doc """
+  Total number of bricks that fall when each brick is disintegrated.
+  """
   def part2(input) do
-    input
+    {bricks, supports, supported_by} = settle(input)
+
+    bricks
+    |> Enum.map(fn brick -> falls(brick.id, supports, supported_by) end)
+    |> Enum.sum()
+  end
+
+  # Removing a brick takes one supporter away from each brick above it; when a
+  # brick loses its last supporter it falls too.
+  defp falls(start, supports, supported_by) do
+    counts = Map.new(supported_by, fn {brick, below} -> {brick, length(below)} end)
+
+    collapse([start], Map.put(counts, start, 0), supports, 0)
+  end
+
+  defp collapse([], _counts, _supports, total), do: total
+
+  defp collapse([brick | pending], counts, supports, total) do
+    {counts, falling} =
+      Map.get(supports, brick, [])
+      |> Enum.reduce({counts, []}, fn above, {counts, falling} ->
+        remaining = Map.fetch!(counts, above) - 1
+        counts = Map.put(counts, above, remaining)
+
+        if remaining == 0, do: {counts, [above | falling]}, else: {counts, falling}
+      end)
+
+    collapse(falling ++ pending, counts, supports, total + length(falling))
   end
 end
