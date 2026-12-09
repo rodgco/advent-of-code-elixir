@@ -5,61 +5,91 @@ defmodule Advent.Year2024.Day16 do
   def part1(input) do
     grid = parse_input(input)
 
-    best_scores(grid)
-    |> Map.fetch!(grid.end)
+    from_start = distances(grid, [{0, {grid.start, {1, 0}}}], &moves/3)
+
+    directions()
+    |> Enum.map(&Map.fetch!(from_start, {grid.end, &1}))
     |> Enum.min()
   end
 
+  @doc """
+  How many tiles are on at least one of the best paths.
+  """
   def part2(input) do
-    input
+    grid = parse_input(input)
+    from_start = distances(grid, [{0, {grid.start, {1, 0}}}], &moves/3)
+
+    from_end =
+      distances(grid, Enum.map(directions(), &{0, {grid.end, &1}}), &previous_moves/3)
+
+    best = directions() |> Enum.map(&Map.fetch!(from_start, {grid.end, &1})) |> Enum.min()
+
+    from_start
+    |> Enum.filter(fn {state, score} -> score + Map.get(from_end, state, :infinity) == best end)
+    |> Enum.map(fn {{position, _direction}, _score} -> position end)
+    |> Enum.uniq()
+    |> length()
   end
 
-  @doc false
-  # Scores for reaching each position from each direction.
-  def best_scores(grid) do
-    start = {grid.start, {1, 0}}
+  defp directions, do: [{1, 0}, {-1, 0}, {0, 1}, {0, -1}]
 
-    dijkstra(grid, %{start => 0}, [{0, start}], %{})
+  defp distances(grid, initial, expand) do
+    initial
+    |> Enum.reduce(%{}, fn {score, state}, best -> Map.put(best, state, score) end)
+    |> then(fn best -> walk(grid, best, initial, expand) end)
   end
 
-  defp dijkstra(_grid, _scores, [], final), do: final
+  defp walk(_grid, best, [], _expand), do: best
 
-  defp dijkstra(grid, scores, queue, final) do
-    {score, {position, direction} = node} = Enum.min_by(queue, &elem(&1, 0))
-    queue = List.delete(queue, {score, node})
+  defp walk(grid, best, queue, expand) do
+    {score, state} = Enum.min_by(queue, &elem(&1, 0))
+    queue = List.delete(queue, {score, state})
 
-    if Map.get(scores, node) == score do
-      final = Map.update(final, position, [score], &[score | &1])
-
+    if Map.get(best, state) != score do
+      walk(grid, best, queue, expand)
+    else
       next =
-        for {neighbour, direction, cost} <- moves(grid, position, direction),
-            score + cost < Map.get(scores, {neighbour, direction}, :infinity) do
-          {score + cost, {neighbour, direction}}
+        for {neighbour, cost} <- expand.(grid, state, score),
+            score + cost < Map.get(best, neighbour, :infinity) do
+          {score + cost, neighbour}
         end
 
-      scores =
-        Enum.reduce(next, scores, fn {new_score, key}, scores ->
-          Map.put(scores, key, new_score)
-        end)
+      best =
+        Enum.reduce(next, best, fn {new_score, key}, best -> Map.put(best, key, new_score) end)
 
-      dijkstra(grid, scores, queue ++ next, final)
-    else
-      dijkstra(grid, scores, queue, final)
+      walk(grid, best, queue ++ next, expand)
     end
   end
 
-  defp moves(grid, {x, y}, direction) do
+  # Moving forward costs 1, turning in place costs 1000.
+  defp moves(grid, {position, direction}, _score) do
     {dx, dy} = direction
-    forward = {{x + dx, y + dy}, direction, 1}
+    {x, y} = position
+    ahead = {x + dx, y + dy}
+
+    forward =
+      if MapSet.member?(grid.walls, ahead), do: [], else: [{{ahead, direction}, 1}]
 
     turns =
-      for turned <- [{-dy, dx}, {dy, -dx}],
-          position = {x, y},
-          not MapSet.member?(grid.walls, position),
-          do: {position, turned, 1000}
+      for turned <- [{-dy, dx}, {dy, -dx}], do: {{position, turned}, 1000}
 
-    [forward | turns]
-    |> Enum.reject(fn {position, _direction, _cost} -> MapSet.member?(grid.walls, position) end)
+    forward ++ turns
+  end
+
+  # The same moves, backwards: which states could have led to this one.
+  defp previous_moves(grid, {position, direction}, _score) do
+    {dx, dy} = direction
+    {x, y} = position
+    came_from = {x - dx, y - dy}
+
+    backward =
+      if MapSet.member?(grid.walls, came_from),
+        do: [],
+        else: [{{came_from, direction}, 1}]
+
+    turns = for turned <- [{-dy, dx}, {dy, -dx}], do: {{position, turned}, 1000}
+
+    backward ++ turns
   end
 
   defp parse_input(input) do
