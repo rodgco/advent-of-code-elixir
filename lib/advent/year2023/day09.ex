@@ -9,8 +9,14 @@ defmodule Advent.Year2023.Day09 do
     |> Enum.sum()
   end
 
+  @doc """
+  Sum of the extrapolated previous value of every history.
+  """
   def part2(input) do
     input
+    |> parse_input()
+    |> Enum.map(fn history -> extrapolate(history) |> elem(0) end)
+    |> Enum.sum()
   end
 
   # Returns the previous and next value of the history.
