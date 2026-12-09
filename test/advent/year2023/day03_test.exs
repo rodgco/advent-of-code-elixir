@@ -23,4 +23,22 @@ defmodule Advent.Year2023.Day03Test do
 
     assert 4361 === result
   end
+
+  @tag :"y2023.d03.p2"
+  test "part2" do
+    input = """
+    467..114..
+    ...*......
+    ..35..633.
+    ......#...
+    617*......
+    .....+.58.
+    ..592.....
+    ......755.
+    ...$.*....
+    .664.598..
+    """
+
+    assert 467_835 === part2(input)
+  end
 end

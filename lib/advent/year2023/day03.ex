@@ -12,8 +12,36 @@ defmodule Advent.Year2023.Day03 do
     |> Enum.sum()
   end
 
+  @doc """
+  Sum of the gear ratios: numbers around a `*` that touches exactly two.
+  """
   def part2(input) do
-    input
+    rows = parse_input(input)
+    parts = numbers(rows)
+
+    rows
+    |> gears()
+    |> Enum.map(fn gear -> adjacent(parts, gear) end)
+    |> Enum.filter(fn touching -> length(touching) == 2 end)
+    |> Enum.map(fn [left, right] -> left.value * right.value end)
+    |> Enum.sum()
+  end
+
+  defp gears(rows) do
+    rows
+    |> Enum.with_index()
+    |> Enum.flat_map(fn {row, y} ->
+      ~r/\*/
+      |> Regex.scan(row, return: :index)
+      |> Enum.map(fn [{start, _length}] -> {start, y} end)
+    end)
+  end
+
+  defp adjacent(parts, {x, y}) do
+    Enum.filter(parts, fn number ->
+      number.row in (y - 1)..(y + 1)//1 and
+        number.start <= x + 1 and number.start + number.length - 1 >= x - 1
+    end)
   end
 
   defp numbers(rows) do
