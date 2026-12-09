@@ -7,8 +7,12 @@ defmodule Advent.Year2024.Day20 do
     |> solve(2, 100)
   end
 
+  @doc """
+  Counts the cheats of up to 20 picoseconds that save at least 100.
+  """
   def part2(input) do
     input
+    |> solve(20, 100)
   end
 
   @doc false
