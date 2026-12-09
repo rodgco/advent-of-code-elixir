@@ -10,8 +10,27 @@ defmodule Advent.Year2024.Day17 do
     |> Enum.join(",")
   end
 
+  @doc """
+  The lowest initial A that makes the program output a copy of itself.
+
+  Each output comes from three more bits of A, so A is built up one octal digit
+  at a time, checking the outputs already fixed.
+  """
   def part2(input) do
-    input
+    %{program: program} = machine = parse_input(input)
+
+    Enum.reduce(1..length(program), [0], fn matched, candidates ->
+      for candidate <- candidates,
+          digit <- 0..7,
+          attempt = candidate * 8 + digit,
+          attempt |> run_with(machine) |> Enum.take(-matched) == Enum.take(program, -matched),
+          do: attempt
+    end)
+    |> Enum.min()
+  end
+
+  defp run_with(a, %{program: program}) do
+    run(%{registers: %{a: a, b: 0, c: 0}, program: program})
   end
 
   @doc false

@@ -22,10 +22,15 @@ defmodule Advent.Year2024.Day17Test do
   @tag :"y2024.d17.p2"
   test "part2" do
     input = """
+    Register A: 2024
+    Register B: 0
+    Register C: 0
+
+    Program: 0,3,5,4,3,0
     """
 
     result = part2(input)
 
-    assert result
+    assert 117_440 === result
   end
 end
