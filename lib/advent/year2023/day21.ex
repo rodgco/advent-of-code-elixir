@@ -72,7 +72,21 @@ defmodule Advent.Year2023.Day21 do
     %{width: rows |> hd() |> length(), height: length(rows), walls: walls, start: start}
   end
 
+  @doc """
+  Plots reachable after 26501365 steps, extrapolated from the repeating grid.
+
+  The reachable count grows quadratically for step counts of the same parity
+  that are far enough away, so three samples fix the curve.
+  """
   def part2(input) do
-    input
+    grid = parse_input(input)
+    size = grid.width
+    half = div(size - 1, 2)
+    target = 26_501_365
+
+    [first, second, third] = for k <- 0..2, do: count(grid, :repeating, half + k * size)
+
+    n = div(target - half, size)
+    first + n * (second - first) + div(n * (n - 1), 2) * (third - 2 * second + first)
   end
 end
