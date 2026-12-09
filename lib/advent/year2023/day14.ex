@@ -9,8 +9,31 @@ defmodule Advent.Year2023.Day14 do
     |> load()
   end
 
+  @doc """
+  Load after a billion spin cycles, found by detecting the repeating states.
+  """
   def part2(input) do
-    input
+    grid = parse_input(input)
+    {start, period} = repeat(grid)
+
+    cycles =
+      if 1_000_000_000 <= start,
+        do: 1_000_000_000,
+        else: start + rem(1_000_000_000 - start, period)
+
+    1..cycles//1
+    |> Enum.reduce(grid, fn _, grid -> spin_cycle(grid) end)
+    |> load()
+  end
+
+  # Where the states start repeating, and how long the loop is.
+  defp repeat(grid), do: repeat(grid, %{}, 0)
+
+  defp repeat(grid, seen, cycle) do
+    case Map.fetch(seen, grid) do
+      {:ok, first} -> {first, cycle - first}
+      :error -> repeat(spin_cycle(grid), Map.put(seen, grid, cycle), cycle + 1)
+    end
   end
 
   @doc false
@@ -23,11 +46,10 @@ defmodule Advent.Year2023.Day14 do
     |> Enum.sum()
   end
 
+  defp spin_cycle(grid), do: Enum.reduce([:north, :west, :south, :east], grid, &tilt(&2, &1))
+
   defp tilt(grid, :north), do: grid |> transpose() |> tilt(:west) |> transpose()
-
-  defp tilt(grid, :south),
-    do: grid |> Enum.reverse() |> tilt(:north) |> Enum.reverse()
-
+  defp tilt(grid, :south), do: grid |> Enum.reverse() |> tilt(:north) |> Enum.reverse()
   defp tilt(grid, :west), do: Enum.map(grid, &push_left/1)
 
   defp tilt(grid, :east),
