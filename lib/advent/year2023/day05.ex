@@ -10,8 +10,16 @@ defmodule Advent.Year2023.Day05 do
     |> lowest_location(blocks)
   end
 
+  @doc """
+  Lowest location when the seeds are given as start and length ranges.
+  """
   def part2(input) do
-    input
+    {seeds, blocks} = parse_input(input)
+
+    seeds
+    |> Enum.chunk_every(2)
+    |> Enum.map(fn [start, length] -> {start, start + length} end)
+    |> lowest_location(blocks)
   end
 
   defp lowest_location(ranges, blocks) do
