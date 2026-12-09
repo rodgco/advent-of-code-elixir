@@ -18,8 +18,14 @@ defmodule Advent.Year2023.Day10 do
     |> div(2)
   end
 
+  @doc """
+  Tiles inside the loop, from the area the loop encloses.
+  """
   def part2(input) do
-    input
+    path = loop(input)
+    area = shoelace(path)
+
+    area - div(length(path), 2) + 1
   end
 
   # Walks the loop, starting and ending at `S`.
