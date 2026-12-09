@@ -137,7 +137,33 @@ defmodule Advent.Year2023.Day20 do
     }
   end
 
+  @doc """
+  Number of button presses until `rx` receives a low pulse, from the cycles of
+  the four modules that feed it.
+  """
   def part2(input) do
-    input
+    machine = parse_input(input)
+
+    feeder =
+      Enum.find_value(machine.inputs, fn {destination, sources} ->
+        if destination == "rx", do: hd(sources)
+      end)
+
+    inputs = machine.inputs |> Map.fetch!(feeder) |> MapSet.new()
+    machine = %{machine | watch: feeder}
+
+    cycle = fn cycle, state ->
+      if MapSet.subset?(inputs, MapSet.new(Map.keys(state.first_high))) do
+        state.first_high
+      else
+        cycle.(cycle, press(state))
+      end
+    end
+
+    cycle.(cycle, machine)
+    |> Map.values()
+    |> Enum.reduce(&least_common_multiple/2)
   end
+
+  defp least_common_multiple(first, second), do: div(first, Integer.gcd(first, second)) * second
 end
