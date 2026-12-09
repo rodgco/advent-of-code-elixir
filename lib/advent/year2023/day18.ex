@@ -45,7 +45,24 @@ defmodule Advent.Year2023.Day18 do
     end)
   end
 
+  @doc """
+  Same, but reading the distance and direction out of the colour codes.
+  """
+  @colours %{"0" => "R", "1" => "D", "2" => "L", "3" => "U"}
   def part2(input) do
     input
+    |> parse_input()
+    |> Enum.map(fn {_direction, _distance, colour} ->
+      hex = String.replace_prefix(colour, "#", "")
+      {direction, distance} = split_colour(hex)
+      {direction, distance}
+    end)
+    |> capacity()
+  end
+
+  # The last digit of the colour is the direction, the rest the distance.
+  defp split_colour(hex) do
+    {distance, direction} = String.split_at(hex, -1)
+    {Map.fetch!(@colours, direction), String.to_integer(distance, 16)}
   end
 end
