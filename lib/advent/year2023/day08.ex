@@ -8,8 +8,19 @@ defmodule Advent.Year2023.Day08 do
     steps(instructions, nodes, "AAA", &(&1 == "ZZZ"))
   end
 
+  @doc """
+  Steps until every path that starts with `A` ends with `Z`.
+  """
   def part2(input) do
-    input
+    {instructions, nodes} = parse_input(input)
+
+    nodes
+    |> Map.keys()
+    |> Enum.filter(&String.ends_with?(&1, "A"))
+    |> Enum.map(fn node ->
+      steps(instructions, nodes, node, fn name -> String.ends_with?(name, "Z") end)
+    end)
+    |> Enum.reduce(&lowest_common_multiple/2)
   end
 
   defp lowest_common_multiple(a, b), do: div(a, Integer.gcd(a, b)) * b
