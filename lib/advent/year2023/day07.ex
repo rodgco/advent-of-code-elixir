@@ -11,8 +11,16 @@ defmodule Advent.Year2023.Day07 do
     |> winnings()
   end
 
+  @doc """
+  Total winnings when `J` is a joker: the weakest card, and wild.
+  """
   def part2(input) do
+    order = "J23456789TQKA"
+
     input
+    |> parse_input()
+    |> Enum.map(fn {hand, bid} -> {strength(hand, order, true), String.graphemes(hand), bid} end)
+    |> winnings()
   end
 
   defp winnings(hands) do
