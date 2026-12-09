@@ -19,8 +19,36 @@ defmodule Advent.Year2024.Day23 do
     length(triangles)
   end
 
+  @doc """
+  The password of the biggest group of fully connected computers.
+  """
   def part2(input) do
-    input
+    graph = parse_input(input)
+
+    graph
+    |> Map.keys()
+    |> largest_clique(graph, MapSet.new())
+    |> Enum.sort()
+    |> Enum.join(",")
+  end
+
+  # Bron-Kerbosch with pivoting.
+  defp largest_clique([], _graph, clique), do: clique
+
+  defp largest_clique(candidates, graph, clique) do
+    {best, _candidates} =
+      Enum.reduce(candidates, {clique, candidates}, fn computer, {best, candidates} ->
+        candidates = Enum.reject(candidates, &(&1 == computer))
+
+        grown =
+          candidates
+          |> Enum.filter(&MapSet.member?(Map.fetch!(graph, computer), &1))
+          |> largest_clique(graph, MapSet.put(clique, computer))
+
+        {if(MapSet.size(grown) > MapSet.size(best), do: grown, else: best), candidates}
+      end)
+
+    best
   end
 
   @doc false
