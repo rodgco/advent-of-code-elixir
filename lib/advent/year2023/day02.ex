@@ -18,8 +18,24 @@ defmodule Advent.Year2023.Day02 do
     end)
   end
 
+  @doc """
+  Sum of the power of the smallest possible set of cubes for every game.
+  """
   def part2(input) do
     input
+    |> parse_input()
+    |> Enum.map(fn {_id, rounds} -> power(rounds) end)
+    |> Enum.sum()
+  end
+
+  defp power(rounds) do
+    rounds
+    |> Enum.flat_map(&Map.to_list/1)
+    |> Enum.reduce(%{}, fn {color, count}, fewest ->
+      Map.update(fewest, color, count, &max(&1, count))
+    end)
+    |> Map.values()
+    |> Enum.product()
   end
 
   @doc false
