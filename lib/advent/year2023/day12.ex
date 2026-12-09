@@ -12,8 +12,20 @@ defmodule Advent.Year2023.Day12 do
     |> tap(fn _ -> :ets.delete(:springs) end)
   end
 
+  @doc """
+  Same, with every row unfolded five times.
+  """
   def part2(input) do
+    :ets.new(:springs, [:named_table, :public, :set])
+
     input
+    |> parse_input()
+    |> Enum.map(fn {springs, groups} ->
+      unfolded = springs |> List.duplicate(5) |> Enum.join("?")
+      arrangements(unfolded, List.duplicate(groups, 5) |> List.flatten(), 0)
+    end)
+    |> Enum.sum()
+    |> tap(fn _ -> :ets.delete(:springs) end)
   end
 
   # Walks the springs keeping the length of the current run of `#`.
