@@ -10,6 +10,25 @@ Watch the related YouTube video:
 
 [![Watch the video](https://img.youtube.com/vi/gpaV4bgEG-g/maxresdefault.jpg)](https://youtu.be/gpaV4bgEG-g)
 
+## Shared helpers (`AocKit`)
+
+Solutions build on a small set of helpers that live in `lib/aoc_kit`, rather
+than each day re-inventing them:
+
+- `AocKit.Parse` — lines, blank-line blocks, integers (signed on request), words,
+  `key: value` fields, ranges.
+- `AocKit.Grid` — a `{x, y}` grid struct: parsing, bounds aware neighbours, the
+  eight compass line directions, rotations/flips, searching.
+- `AocKit.Search` — breadth first distances, Dijkstra, flood fill, connected
+  components, longest path, cycle detection.
+- `AocKit.Number` — `lcm/lcm_of`, `popcount`, binary digits, bases, digit
+  concat.
+- `AocKit.List` — `middle/1` (the median of pages, not values), `split_once/2`.
+- `AocKit.Memo` — memoisation for recursive functions and explicit caches.
+
+They are plain modules with no runtime dependencies, doctested and unit tested
+in `test/aoc_kit`.
+
 ## Usage
 
 Each day in December, run `mix advent.generate.day` to generate files related to the current day’s challenge.
